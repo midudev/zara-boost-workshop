@@ -17,9 +17,14 @@ const createJsonResponse = (payload: unknown) => ({
   ],
 });
 
+const createErrorResponse = (message: string) => ({
+  isError: true,
+  ...createJsonResponse({ error: message }),
+});
+
 const server = new McpServer({
   name: "zara-products",
-  version: "0.1.0",
+  version: "1.0.0",
 });
 
 server.registerTool(
@@ -45,39 +50,48 @@ server.registerTool(
 server.registerTool(
   "get_product",
   {
-    title: "TODO",
-    description: "TODO",
+    title: "Get one Zara product",
+    description: "Find one product by id, slug or reference.",
     inputSchema: {
-      todo: z.string()
+      id: z.string().min(1),
     },
   },
-  async ({ id }: { id: string }) => {
-    createJsonResponse({
-      todo: "TODO 1: import getProductById and return either { product } or an MCP error result.",
-    }),
+  async ({ id }) => {
+    const product = getProductById(id);
+
+    if (!product) {
+      return createErrorResponse(`Product "${id}" was not found.`);
+    }
+
+    return createJsonResponse({ product });
+  },
 );
 
 server.registerTool(
   "search_products",
   {
-    title: "TODO",
-    description: "TODO",
+    title: "Search Zara products",
+    description: "Search products by text, category, material, color and price range.",
     inputSchema: {
-      todo: z.string()
+      query: z.string().optional(),
+      category: z.string().optional(),
+      material: z.string().optional(),
+      color: z.string().optional(),
+      minPrice: z.number().optional(),
+      maxPrice: z.number().optional(),
+      limit: z.number().int().min(1).max(50).optional(),
     },
   },
-  async ({ limit, ...filters }: ProductSearchFilters & { limit?: number }) => {
-    // const products = searchProducts(...)
-    const products = []
+  async ({ limit = 12, ...filters }: ProductSearchFilters & { limit?: number }) => {
+    const products = searchProducts(filters).slice(0, limit);
 
     return createJsonResponse({
       count: products.length,
       filters,
       products,
     });
-  }
+  },
 );
 
-// DO NO TOUCH THIS CODE
 const transport = new StdioServerTransport();
 await server.connect(transport);
