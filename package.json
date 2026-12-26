@@ -21,7 +21,6 @@
     "@modelcontextprotocol/sdk": "1.32.3",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.2",
-    "geist": "1.7.2",
     "openai": "6.41.0",
     "tailwind-animations": "1.0.1",
     "tailwindcss": "4.3.5",
