@@ -11,8 +11,8 @@ export const POST: APIRoute = async () => {
       "The exercise expects a stdio MCP server.",
       "list_products is already implemented in the starter.",
       "Students should implement get_product and search_products.",
-      "Run MCP Inspector against pnpm mcp:zara while developing.",
-      "Run pnpm mcp:zara:test to verify the reference implementation end to end.",
+      "Run MCP Inspector against bun run mcp:zara while developing.",
+      "Run bun run mcp:zara:test to verify the reference implementation end to end.",
     ],
   });
 };

@@ -3,9 +3,8 @@ import { Code } from "astro:components";
 import Layout from "../layouts/Layout.astro";
 
 const setupCommands = `corepack enable
-corepack prepare pnpm@latest-11 --activate
-pnpm install
-pnpm dev`;
+bun install
+bun run dev`;
 
 const levels = [
 	{
@@ -488,7 +487,7 @@ const agenda = [
 			<section id="start" class="pt-20">
 				<h2 class="font-pixel text-2xl text-paper sm:text-3xl">Get started</h2>
 				<p class="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-muted">
-					Clone the repo, install Node.js and pnpm, then run the dev server. Full
+					Clone the repo, install Node.js and Bun, then run the dev server. Full
 					instructions are in the <span class="text-paper">README</span>.
 				</p>
 				<div class="code-frame mt-8 overflow-hidden border border-line bg-surface">

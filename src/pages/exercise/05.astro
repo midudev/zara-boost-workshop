@@ -29,14 +29,16 @@ const marqueeItems = Array.from(
 	(_, index) => ["Lighthouse", "Skills", "Core Web Vitals", "Performance"][index % 4],
 );
 
-const hiddenPanels = Array.from({ length: 120 }, (_, index) => `hidden-panel-${index + 1}`);
+const hiddenPanels = performanceExperiment.renderInvisiblePanels
+	? Array.from({ length: 120 }, (_, index) => `hidden-panel-${index + 1}`)
+	: [];
 
 const installCommands = installOptions
 	.map((option) => `# ${option.label}\n${option.command}`)
 	.join("\n\n");
 
 const lighthouseSteps = `# 1. Start the project
-pnpm dev
+bun run dev
 
 # 2. Open the target page
 http://localhost:4321/exercise/05

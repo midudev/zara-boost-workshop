@@ -44,23 +44,23 @@ export const mcpTools: McpToolBrief[] = [
 ];
 
 export const setupCommands = `# 1. Install dependencies
-pnpm install
+bun install
 
 # 2. Run the starter MCP server.
 # list_products already works here.
-pnpm mcp:zara
+bun run mcp:zara
 
 # 3. Open MCP Inspector against the starter
-pnpm mcp:zara:inspect
+bun run mcp:zara:inspect
 
 # 4. Run the reference solution MCP server
-pnpm mcp:zara:solution
+bun run mcp:zara:solution
 
 # 5. Smoke-test the solution from a real MCP client
-pnpm mcp:zara:test`;
+bun run mcp:zara:test`;
 
 export const inspectorCommands = `# Open the MCP Inspector against the starter
-pnpm mcp:zara:inspect
+bun run mcp:zara:inspect
 
 # First test the tool that is already implemented:
 # - list_products with { "limit": 3 }
@@ -74,7 +74,7 @@ export const cursorConfigExample = `{
     "zara-products": {
       "command": "node",
       "args": [
-        "./node_modules/.pnpm/tsx@4.22.4/node_modules/tsx/dist/cli.mjs",
+        "./node_modules/tsx/dist/cli.mjs",
         "./src/mcp/zara-products.server.ts"
       ],
       "cwd": "/absolute/path/to/zara-boost-workshop"
@@ -83,10 +83,10 @@ export const cursorConfigExample = `{
 }`;
 
 export const cursorConfigNotes: string[] = [
-  "Cursor lanza el MCP sin el PATH de tu shell, asi que binarios gestionados por fnm/nvm (pnpm, node) no se encuentran y la conexion se cierra al instante.",
-  "Llamamos a node directamente con el CLI de tsx y rutas relativas al cwd, sin depender de pnpm ni del PATH.",
+  "Cursor lanza el MCP sin el PATH de tu shell, asi que binarios gestionados por fnm/nvm (bun, node) no se encuentran y la conexion se cierra al instante.",
+  "Llamamos a node directamente con el CLI de tsx y rutas relativas al cwd, sin depender de bun ni del PATH.",
   "Usamos tsx (no node a secas) porque el servidor importa modulos sin extension y un JSON, cosas que el soporte nativo de TS de Node todavia no resuelve.",
-  "Ajusta cwd a la ruta absoluta de tu proyecto y la version de tsx@x.y.z a la instalada en node_modules/.pnpm.",
+  "Ajusta cwd a la ruta absoluta de tu proyecto.",
 ];
 
 export const implementationSteps: McpExerciseStep[] = [
@@ -113,6 +113,6 @@ export const implementationSteps: McpExerciseStep[] = [
   {
     title: "Test with a client",
     description:
-      "Run pnpm mcp:zara:inspect while developing. Run pnpm mcp:zara:test to verify the complete reference implementation.",
+      "Run bun run mcp:zara:inspect while developing. Run bun run mcp:zara:test to verify the complete reference implementation.",
   },
 ];

@@ -121,9 +121,9 @@ const errorIconSrc = typeof errorIcon === "string" ? errorIcon : errorIcon.src;
 						data-success-icon={badgeCheckIconSrc}
 						class="mt-5 rounded-2xl border border-line bg-ink p-5 font-mono text-sm text-muted"
 					>
-						Ready. Test the starter with <span class="text-paper">pnpm mcp:zara:inspect</span>,
+						Ready. Test the starter with <span class="text-paper">bun run mcp:zara:inspect</span>,
 						then compare with
-						<span class="text-paper"> pnpm mcp:zara:test</span>.
+						<span class="text-paper"> bun run mcp:zara:test</span>.
 					</div>
 				</article>
 
@@ -155,7 +155,7 @@ const errorIconSrc = typeof errorIcon === "string" ? errorIcon : errorIcon.src;
 				<article class="bg-surface p-6 sm:p-8">
 					<p class="font-mono text-xs tracking-[0.24em] text-muted uppercase">Why this config</p>
 					<h2 class="mt-4 font-mono text-xl font-medium text-paper">
-						node + tsx instead of pnpm
+						node + tsx instead of bun
 					</h2>
 					<ul class="mt-6 space-y-4 font-mono text-sm leading-relaxed text-muted">
 						{
@@ -233,7 +233,7 @@ const errorIconSrc = typeof errorIcon === "string" ? errorIcon : errorIcon.src;
 				}
 
 				setStatus(
-					`Contract ready: ${(payload.expectedTools ?? []).join(", ")}. Run pnpm mcp:zara:test next.`,
+					`Contract ready: ${(payload.expectedTools ?? []).join(", ")}. Run bun run mcp:zara:test next.`,
 					"success",
 				);
 			} catch (error) {

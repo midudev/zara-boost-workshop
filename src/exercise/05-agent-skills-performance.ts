@@ -60,17 +60,17 @@ export const skillsBriefing = [
 export const installOptions: SkillInstallOption[] = [
   {
     label: "Install the full Web Quality Skills pack",
-    command: "pnpm dlx skills add addyosmani/web-quality-skills",
+    command: "bunx skills add addyosmani/web-quality-skills",
     note: "Adds performance, Core Web Vitals, accessibility, SEO, best-practices and the full web-quality audit skill.",
   },
   {
     label: "Install only the performance skill",
-    command: "pnpm dlx skills add addyosmani/web-quality-skills --skill performance",
+    command: "bunx skills add addyosmani/web-quality-skills --skill performance",
     note: "Best if the exercise should focus only on loading speed, images, fonts and JavaScript cost.",
   },
   {
     label: "Let autoskills choose from the project stack",
-    command: "pnpm dlx autoskills -a cursor",
+    command: "bunx autoskills -a cursor",
     note: "Scans package.json, lockfiles and config files, then proposes relevant skills for Cursor.",
   },
 ];
@@ -97,46 +97,48 @@ export const optimizationHints = [
   "Keep the same visual story while reducing bytes and layout instability.",
 ];
 
-const slowImageBase =
-  "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&q=95&w=2400";
+// Constrained variants: only request the pixels we actually render, drop the
+// quality to a web-friendly level and serve modern formats via Unsplash params.
+const heroImageBase =
+  "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&q=70&w=800";
 
 export const performanceExperiment: PerformanceExperiment = {
-  state: "baseline",
-  statusLabel: "Before · intentionally slow",
+  state: "optimized",
+  statusLabel: "After · optimized pass",
   hero: {
-    src: `${slowImageBase}&ixlib=rb-4.1.0`,
+    src: `${heroImageBase}&ixlib=rb-4.1.0`,
     alt: "Editorial fashion campaign with layered neutral garments",
-    caption: "Oversized hero image, no dimensions and no preload yet.",
-    width: 2400,
-    height: 3000,
+    caption: "Constrained hero image with explicit dimensions and high priority.",
+    width: 800,
+    height: 1000,
   },
   gallery: [
     {
-      src: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&q=95&w=2200",
+      src: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&q=70&w=600",
       alt: "Studio model wearing a long coat",
-      caption: "Eager image below the fold.",
-      width: 2200,
-      height: 2750,
+      caption: "Lazy-loaded image below the fold.",
+      width: 600,
+      height: 750,
     },
     {
-      src: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=95&w=2200",
+      src: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=70&w=600",
       alt: "Monochrome editorial outfit",
-      caption: "No explicit dimensions in the starter.",
-      width: 2200,
-      height: 2750,
+      caption: "Explicit dimensions prevent layout shifts.",
+      width: 600,
+      height: 750,
     },
     {
-      src: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=95&w=2200",
+      src: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=70&w=600",
       alt: "Fashion retail shopping street",
-      caption: "Large remote asset loaded too early.",
-      width: 2200,
-      height: 1467,
+      caption: "Right-sized remote asset, loaded only when needed.",
+      width: 600,
+      height: 400,
     },
   ],
-  busyWorkMs: 950,
-  duplicateMarqueeItems: 48,
-  renderInvisiblePanels: true,
-  missingImageDimensions: true,
-  useLazyLoading: false,
-  preloadHero: false,
+  busyWorkMs: 0,
+  duplicateMarqueeItems: 8,
+  renderInvisiblePanels: false,
+  missingImageDimensions: false,
+  useLazyLoading: true,
+  preloadHero: true,
 };
