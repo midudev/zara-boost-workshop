@@ -48,7 +48,14 @@ export const getAssistantMessage = async () => {
   // - No exaggerated claims.
   // - Return only JSON with this shape:
   //   { "copies": [{ "locale": "en", "title": "...", "shortDescription": "...", "tags": ["..."] }] }
-  const systemPrompt = "";
+  const systemPrompt = [
+    "You are an expert fashion ecommerce copywriter.",
+    "Create concise, elegant and accessible product copy.",
+    "Adapt the copy for each requested locale without changing the product facts.",
+    "Avoid exaggerated claims and do not invent materials, prices, colors or availability.",
+    "Return only valid JSON with this exact shape:",
+    '{ "copies": [{ "locale": "en", "title": "...", "shortDescription": "...", "tags": ["..."] }] }',
+  ].join(" ");
 
   // TODO 2:
   // Create the user payload with the product, targetLocales and constraints.
@@ -56,7 +63,15 @@ export const getAssistantMessage = async () => {
   // - titleMaxWords: 6
   // - descriptionMaxWords: 24
   // - tagCount: 4
-  const userPayload = {};
+  const userPayload = {
+    product,
+    targetLocales,
+    constraints: {
+      titleMaxWords: 6,
+      descriptionMaxWords: 24,
+      tagCount: 4,
+    },
+  };
 
   const OPENAI_API_KEY = import.meta.env.OPENAI_API_KEY;
 
@@ -72,9 +87,16 @@ export const getAssistantMessage = async () => {
   // Make the OpenAI API call.
   const response = await openai.chat.completions.create({
     model: "gpt-5.4-mini",
-    // response_format: { type: "????" },
+    response_format: { type: "json_object" },
     messages: [
-      // ???
+      {
+        role: "system",
+        content: systemPrompt,
+      },
+      {
+        role: "user",
+        content: JSON.stringify(userPayload),
+      },
     ],
   });
 

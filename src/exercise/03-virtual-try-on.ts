@@ -57,6 +57,7 @@ export const generateVirtualTryOn = async ({ personImage, notes = "" }: TryOnInp
   });
 
   const garmentImage = await getGarmentImageFile();
+  const customerNotes = notes.trim();
 
   // TODO 1:
   // Write a prompt for a virtual try-on edit.
@@ -66,7 +67,17 @@ export const generateVirtualTryOn = async ({ personImage, notes = "" }: TryOnInp
   // - Keep the person's identity, pose, body shape and background.
   // - Replace only the relevant upper-body garment.
   // - Use customer notes only as fit/styling context.
-  const prompt = "";
+  const prompt = [
+    "Create a realistic virtual try-on image for fashion ecommerce.",
+    "Image 1 contains the person. Preserve their identity, face, hair, body shape, pose, lighting and background.",
+    `Image 2 contains the Zara garment reference: ${garment.name}, ${garment.material}.`,
+    "Dress the person in the garment from image 2, matching its cut, color, texture, collar, sleeves and visible construction details.",
+    "Replace only the relevant upper-body garment. Do not change the person's face, skin, body proportions, lower-body clothing, accessories or environment unless required by natural occlusion.",
+    "Make the result look like a plausible editorial ecommerce photograph, not a collage.",
+    customerNotes ? `Customer fit or styling notes: ${customerNotes}` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   // TODO 2:
   // Call the OpenAI Images edit API with:
@@ -76,8 +87,11 @@ export const generateVirtualTryOn = async ({ personImage, notes = "" }: TryOnInp
   // - a square preview-friendly size
   const response = await openai.images.edit({
     model: "gpt-image-1.5",
-    image: [],
+    image: [personImage, garmentImage],
     prompt,
+    size: "1024x1024",
+    "quality": "medium",
+    output_format: "webp",
   });
 
   // TODO 3:
