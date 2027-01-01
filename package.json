@@ -14,7 +14,7 @@
     "mcp:zara": "tsx src/mcp/zara-products.server.ts",
     "mcp:zara:inspect": "mcp-inspector bun run mcp:zara",
     "mcp:zara:solution": "tsx src/mcp/zara-products.server.solution.ts",
-    "mcp:zara:test": "tsx scripts/test-zara-mcp.ts"
+    "mcp:zara:test": "bun scripts/test-zara-mcp.ts"
   },
   "dependencies": {
     "@astrojs/node": "11.2.2",

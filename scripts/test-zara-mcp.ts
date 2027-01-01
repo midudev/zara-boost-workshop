@@ -2,8 +2,8 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 const transport = new StdioClientTransport({
-  command: "bunx",
-  args: ["tsx", "src/mcp/zara-products.server.ts"],
+  command: "bun",
+  args: ["src/mcp/zara-products.server.ts"],
   stderr: "inherit",
 });
 
@@ -24,18 +24,17 @@ try {
     throw new Error(`Missing MCP tools: ${missingTools.join(", ")}`);
   }
 
-  const listResult = await client.callTool({
-    name: "list_products",
-    arguments: { limit: 2 },
-  });
-  const searchResult = await client.callTool({
-    name: "search_products",
-    arguments: { query: "vestido", color: "azul", limit: 3 },
-  });
-  const detailResult = await client.callTool({
-    name: "get_product",
-    arguments: { id: "548714046" },
-  });
+  const [listResult, searchResult, detailResult] = await Promise.all([
+    client.callTool({ name: "list_products", arguments: { limit: 2 } }),
+    client.callTool({
+      name: "search_products",
+      arguments: { query: "vestido", color: "azul", limit: 3 },
+    }),
+    client.callTool({ name: "get_product", arguments: { id: "548714046" } }),
+  ]);
+  if (listResult.isError || searchResult.isError || detailResult.isError) {
+    throw new Error("An MCP tool returned an error");
+  }
 
   console.log("MCP tools:", toolNames.join(", "));
   console.log("list_products:", listResult.content);
